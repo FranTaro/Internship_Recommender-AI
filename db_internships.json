@@ -1,0 +1,85 @@
+[
+  {
+    "_id": "local_internship_1778302666525_f70ej",
+    "companyName": "Inn",
+    "role": "Node.js Developer Intern",
+    "domain": "Software Development",
+    "location": "Remote",
+    "description": "Join us to build APIs",
+    "requirements": [
+      "Node.js",
+      "JavaScript",
+      "Express"
+    ],
+    "stipend": "$9000 / month",
+    "applyUrl": "https://innovative.tech/careers",
+    "postedBy": "company@test.com",
+    "createdAt": "2026-05-09T04:57:46.525Z"
+  },
+  {
+    "_id": "local_internship_1778749252985_qzlln",
+    "companyName": "Demo Tech Inc.",
+    "role": "frontend engineer",
+    "domain": "UI/UX Design",
+    "location": "Coimbatore",
+    "description": "hello",
+    "requirements": [
+      "Python",
+      "Java"
+    ],
+    "stipend": "$8500",
+    "applyUrl": "https://www.youtube.com/",
+    "postedBy": "company@demo.com",
+    "createdAt": "2026-05-14T09:00:52.985Z"
+  },
+  {
+    "_id": "local_internship_1778750015640_kgk5t",
+    "companyName": "Demo Tech Inc.",
+    "role": "frontend engineer",
+    "domain": "Product Management",
+    "location": "Coimbatore",
+    "description": "hello",
+    "requirements": [
+      "React",
+      "Java",
+      "C++"
+    ],
+    "stipend": "$8500",
+    "applyUrl": "https://www.youtube.com/",
+    "postedBy": "company@demo.com",
+    "createdAt": "2026-05-14T09:13:35.640Z"
+  },
+  {
+    "_id": "local_internship_1778750321709_gdvyn",
+    "companyName": "Demo Tech Inc.",
+    "role": "Backend engineering",
+    "domain": "Data Science / AI",
+    "location": "Coimbatore",
+    "description": "hello",
+    "requirements": [
+      "React",
+      "Java",
+      "C++"
+    ],
+    "stipend": "$8500",
+    "applyUrl": "https://mangafire.to/home",
+    "postedBy": "company@demo.com",
+    "createdAt": "2026-05-14T09:18:41.709Z"
+  },
+  {
+    "_id": "local_internship_1778758862475_scczk",
+    "companyName": "Demo Tech Inc.",
+    "role": "UI/UX designer",
+    "domain": "UI/UX Design",
+    "location": "Coimbatore",
+    "description": "hello",
+    "requirements": [
+      "Java",
+      "C++"
+    ],
+    "stipend": "$9000/Month",
+    "applyUrl": "https://readcomiconline.li/",
+    "postedBy": "company@demo.com",
+    "createdAt": "2026-05-14T11:41:02.476Z"
+  }
+]

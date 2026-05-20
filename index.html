@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Find Your Perfect Internship Match</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="hero">
+        <div class="hero-bg-shapes">
+            <div class="shape shape-1"></div>
+            <div class="shape shape-2"></div>
+        </div>
+        <div class="container" style="display: flex; justify-content: space-between; align-items: flex-start;">
+            <div>
+                <div class="badge">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"></path><path d="M2 17l10 5 10-5"></path><path d="M2 12l10 5 10-5"></path></svg>
+                    AI-POWERED PLATFORM
+                </div>
+                <h1>Find Your <span class="highlight">Perfect</span><br>Internship Match</h1>
+                <p class="subtitle">Our AI analyzes your skills, CGPA, and interests to surface the internships you're most likely to land.</p>
+                
+                <div class="stats" id="hero-stats">
+                    <div class="stat-item">
+                        <span class="stat-number">847</span>
+                        <span class="stat-label">STUDENTS</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">12</span>
+                        <span class="stat-label">LISTINGS</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">2341</span>
+                        <span class="stat-label">MATCHES MADE</span>
+                    </div>
+                </div>
+            </div>
+            <button id="logout-btn" class="btn-secondary" style="display: none; border-color: rgba(255,255,255,0.3); color: white;">Logout</button>
+        </div>
+    </header>
+
+    <!-- AUTHENTICATION VIEW -->
+    <main class="container" id="auth-view">
+        <div class="auth-container">
+            <h2>Welcome to Internship Match</h2>
+            <div class="auth-tabs">
+                <button class="auth-tab active" onclick="switchAuthTab('login')">Login</button>
+                <button class="auth-tab" onclick="switchAuthTab('register')">Register</button>
+            </div>
+            
+            <form id="auth-form" class="profile-form">
+                <div class="form-group" id="role-selection-group" style="display: none;">
+                    <label>I AM A</label>
+                    <div class="role-selector">
+                        <label><input type="radio" name="role" value="student" checked> Student</label>
+                        <label><input type="radio" name="role" value="company"> Company</label>
+                    </div>
+                </div>
+                <div class="form-group" id="company-name-group" style="display: none;">
+                    <label for="auth-company">COMPANY NAME</label>
+                    <input type="text" id="auth-company" placeholder="e.g. Acme Corp">
+                </div>
+                <div class="form-group">
+                    <label for="auth-email">EMAIL</label>
+                    <input type="email" id="auth-email" placeholder="you@example.com" required>
+                </div>
+                <div class="form-group">
+                    <label for="auth-password">PASSWORD</label>
+                    <input type="password" id="auth-password" placeholder="••••••••" required>
+                </div>
+                <button type="submit" class="submit-btn" id="auth-submit-btn">Login &rarr;</button>
+            </form>
+
+            <div class="demo-login-section">
+                <p>Or try a demo account:</p>
+                <div class="demo-buttons">
+                    <button id="demo-student-btn" class="btn-demo">Login as Demo Student</button>
+                    <button id="demo-company-btn" class="btn-demo">Login as Demo Company</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- STUDENT DASHBOARD -->
+    <div id="student-view" style="display: none;">
+        <nav class="tabs-nav">
+            <div class="container">
+                <ul class="tabs">
+                    <li class="tab active" data-target="profile-setup">Profile Setup</li>
+                    <li class="tab" data-target="ai-recommendations">AI Recommendations</li>
+                    <li class="tab" data-target="students">Students</li>
+                    <li class="tab" data-target="database">Database</li>
+                </ul>
+            </div>
+        </nav>
+        <main class="container">
+        <!-- Profile Setup Tab Content -->
+        <section id="profile-setup" class="tab-content active">
+            <form id="profile-form" class="profile-form">
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="fullName">FULL NAME</label>
+                    <input type="text" id="fullName" placeholder="e.g. Priya Sharma">
+                </div>
+                <div class="form-group">
+                    <label for="email">EMAIL</label>
+                    <input type="email" id="email" placeholder="you@university.edu">
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="branch">BRANCH / MAJOR</label>
+                    <div class="custom-select-wrapper">
+                        <select id="branch">
+                            <option value="" disabled selected hidden>Select branch</option>
+                            <option value="cs">Computer Science</option>
+                            <option value="it">Information Technology</option>
+                            <option value="ece">Electronics & Communication</option>
+                            <option value="me">Mechanical Engineering</option>
+                            <option value="ee">Electrical Engineering</option>
+                            <option value="ds">Data Science</option>
+                            <option value="bt">Biotechnology</option>
+                            <option value="ce">Civil Engineering</option>
+                        </select>
+                        <div class="select-icon">
+                            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                        </div>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="year">YEAR OF STUDY</label>
+                    <div class="custom-select-wrapper">
+                        <select id="year">
+                            <option value="" disabled selected hidden>Select year</option>
+                            <option value="1">1st Year</option>
+                            <option value="2">2nd Year</option>
+                            <option value="3">3rd Year</option>
+                            <option value="4">Final Year</option>
+                        </select>
+                        <div class="select-icon">
+                            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-group full-width">
+                <label for="cgpa">CGPA / GPA</label>
+                <div class="slider-container">
+                    <input type="range" id="cgpa" min="0" max="10" step="0.1" value="7.5" class="custom-slider">
+                    <span id="cgpa-value" class="slider-value">7.5</span>
+                </div>
+                <div class="slider-decorator">
+                    <div class="slider-decorator-left"></div>
+                    <div class="slider-decorator-right"></div>
+                </div>
+            </div>
+
+            <div class="form-group full-width">
+                <label>TECHNICAL SKILLS</label>
+                <div class="skills-grid" id="skills-grid">
+                    <button type="button" class="skill-pill">Python</button>
+                    <button type="button" class="skill-pill">JavaScript</button>
+                    <button type="button" class="skill-pill">Java</button>
+                    <button type="button" class="skill-pill">C++</button>
+                    <button type="button" class="skill-pill">React</button>
+                    <button type="button" class="skill-pill">Node.js</button>
+                    <button type="button" class="skill-pill">Machine Learning</button>
+                    <button type="button" class="skill-pill">Deep Learning</button>
+                    <button type="button" class="skill-pill">Data Analysis</button>
+                    <button type="button" class="skill-pill">SQL</button>
+                    <button type="button" class="skill-pill">Cloud (AWS/GCP)</button>
+                    <button type="button" class="skill-pill">UI/UX Design</button>
+                    <button type="button" class="skill-pill">Flutter</button>
+                    <button type="button" class="skill-pill">Embedded Systems</button>
+                    <button type="button" class="skill-pill">Computer Vision</button>
+                    <button type="button" class="skill-pill">NLP</button>
+                    <button type="button" class="skill-pill">Cybersecurity</button>
+                    <button type="button" class="skill-pill">Blockchain</button>
+                </div>
+            </div>
+
+            <div class="form-group full-width">
+                <label for="domain">PREFERRED INTERNSHIP DOMAIN</label>
+                <div class="custom-select-wrapper">
+                    <select id="domain">
+                        <option value="any">Any domain</option>
+                        <option value="sw">Software Development</option>
+                        <option value="ds">Data Science / AI</option>
+                        <option value="pm">Product Management</option>
+                        <option value="ui">UI/UX Design</option>
+                        <option value="cs">Cybersecurity</option>
+                        <option value="cloud">Cloud & DevOps</option>
+                        <option value="research">Research</option>
+                        <option value="hw">Hardware / Embedded</option>
+                        <option value="fintech">Finance Technology</option>
+                        <option value="game">Game Development</option>
+                    </select>
+                    <div class="select-icon">
+                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-group full-width">
+                <label for="about">ABOUT YOURSELF (OPTIONAL)</label>
+                <textarea id="about" placeholder="Briefly describe your goals, projects, or anything else the AI should know..."></textarea>
+            </div>
+
+            <button type="submit" class="submit-btn" id="submit-btn">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="btn-icon"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path><polyline points="17 21 17 13 7 13 7 21"></polyline><polyline points="7 3 7 8 15 8"></polyline></svg>
+                <span>Save Profile & Get Recommendations &rarr;</span>
+            </button>
+        </form>
+        </section>
+
+        <!-- AI Recommendations Tab Content -->
+        <section id="ai-recommendations" class="tab-content" style="display: none;">
+            <div class="recommendations-container">
+                <div id="loading-state" class="loading-state" style="display: none;">
+                    <div class="spinner"></div>
+                    <p>AI is analyzing your profile and finding the best matches...</p>
+                </div>
+                <div id="recommendations-list" class="recommendations-list">
+                    <!-- Recommendations will be injected here via JS -->
+                </div>
+                <div id="empty-state" class="empty-state">
+                    <p>Please complete your profile setup to get AI recommendations.</p>
+                    <button type="button" class="btn-secondary" onclick="document.querySelector('[data-target=\'profile-setup\']').click()">Go to Profile Setup</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Students Tab Content -->
+        <section id="students" class="tab-content" style="display: none;">
+            <div class="analytics-dashboard" style="margin-top: 16px;">
+                <div class="dashboard-header" style="margin-bottom: 32px; text-align: left; background: linear-gradient(135deg, #f8fafc, #f1f5f9); padding: 24px; border-radius: 16px; border: 1px solid #e2e8f0; box-shadow: inset 0 2px 4px rgba(0,0,0,0.02);">
+                    <h2 style="font-size: 24px; font-weight: 700; color: #1e293b; margin: 0;">Student Profiles & Match Analytics</h2>
+                    <p style="color: #64748b; margin-top: 6px; font-size: 14px; font-weight: 500;">Real-time breakdown of registered students, academic disciplines, and matching statistics.</p>
+                </div>
+
+                <!-- Charts Container Grid -->
+                <div class="charts-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 28px; margin-bottom: 40px;">
+                    <!-- Student Branches Pie Chart -->
+                    <div class="chart-card" style="background: white; border-radius: 16px; padding: 24px; box-shadow: 0 4px 20px rgba(0,0,0,0.05); border: 1px solid rgba(226, 232, 240, 0.8); display: flex; flex-direction: column; align-items: center; transition: transform 0.3s ease, box-shadow 0.3s ease;">
+                        <h3 style="font-size: 16px; font-weight: 600; margin-bottom: 20px; color: #1e293b; align-self: flex-start; display: flex; align-items: center; gap: 8px;">
+                            <span style="display: inline-block; width: 4px; height: 16px; background: var(--accent-green); border-radius: 2px;"></span>
+                            Students by Branch
+                        </h3>
+                        <div style="width: 100%; max-width: 250px; height: 250px; position: relative;">
+                            <canvas id="branchChart"></canvas>
+                        </div>
+                    </div>
+                    <!-- Matches Made Pie Chart -->
+                    <div class="chart-card" style="background: white; border-radius: 16px; padding: 24px; box-shadow: 0 4px 20px rgba(0,0,0,0.05); border: 1px solid rgba(226, 232, 240, 0.8); display: flex; flex-direction: column; align-items: center; transition: transform 0.3s ease, box-shadow 0.3s ease;">
+                        <h3 style="font-size: 16px; font-weight: 600; margin-bottom: 20px; color: #1e293b; align-self: flex-start; display: flex; align-items: center; gap: 8px;">
+                            <span style="display: inline-block; width: 4px; height: 16px; background: var(--accent-blue); border-radius: 2px;"></span>
+                            Matches Made by Domain
+                        </h3>
+                        <div style="width: 100%; max-width: 250px; height: 250px; position: relative;">
+                            <canvas id="matchChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Student Directory List -->
+                <div class="directory-section" style="text-align: left;">
+                    <h3 style="font-size: 18px; font-weight: 600; margin-bottom: 20px; color: #1e293b; display: flex; align-items: center; gap: 8px;">
+                        <span style="display: inline-block; width: 4px; height: 18px; background: #6366f1; border-radius: 2px;"></span>
+                        Registered Student Profiles
+                    </h3>
+                    <div id="student-directory-list" class="recommendations-list" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 24px;">
+                        <!-- Student profiles will be loaded dynamically here -->
+                        <div class="loading-state" style="display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 40px 0; grid-column: 1 / -1;">
+                            <div class="spinner"></div>
+                            <p style="margin-top: 12px; color: #64748b; font-family: 'Inter', sans-serif; font-size: 14px;">Loading student profiles...</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        </section>
+        </main>
+    </div>
+
+    <!-- COMPANY DASHBOARD -->
+    <div id="company-view" style="display: none;">
+        <nav class="tabs-nav">
+            <div class="container">
+                <ul class="tabs">
+                    <li class="tab active" data-target="post-internship">Post Opening</li>
+                    <li class="tab" data-target="company-postings">My Postings</li>
+                </ul>
+            </div>
+        </nav>
+        <main class="container">
+            <!-- Post Internship Tab Content -->
+            <section id="post-internship" class="tab-content active">
+                <form id="post-internship-form" class="profile-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="job-title">INTERNSHIP ROLE / TITLE</label>
+                            <input type="text" id="job-title" placeholder="e.g. Frontend Engineering Intern" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="job-domain">DOMAIN</label>
+                            <div class="custom-select-wrapper">
+                                <select id="job-domain" required>
+                                    <option value="" disabled selected hidden>Select domain</option>
+                                    <option value="Software Development">Software Development</option>
+                                    <option value="Data Science / AI">Data Science / AI</option>
+                                    <option value="Product Management">Product Management</option>
+                                    <option value="UI/UX Design">UI/UX Design</option>
+                                    <option value="Cybersecurity">Cybersecurity</option>
+                                    <option value="Cloud & DevOps">Cloud & DevOps</option>
+                                    <option value="Finance Technology">Finance Technology</option>
+                                    <option value="Game Development">Game Development</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="job-location">LOCATION</label>
+                            <input type="text" id="job-location" placeholder="e.g. Remote, San Francisco, CA" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="job-stipend">ESTIMATED STIPEND</label>
+                            <input type="text" id="job-stipend" placeholder="e.g. $8000 / month" required>
+                        </div>
+                    </div>
+                    <div class="form-group full-width">
+                        <label for="job-desc">ROLE DESCRIPTION</label>
+                        <textarea id="job-desc" placeholder="Describe the responsibilities and what the intern will learn..." required></textarea>
+                    </div>
+                    <div class="form-group full-width">
+                        <label for="job-reqs">REQUIREMENTS (Comma separated)</label>
+                        <input type="text" id="job-reqs" placeholder="e.g. Python, React, Communication" required>
+                    </div>
+                    <div class="form-group full-width">
+                        <label for="job-apply-url">APPLICATION PAGE LINK (URL)</label>
+                        <input type="url" id="job-apply-url" placeholder="e.g. https://careers.google.com/jobs" required>
+                    </div>
+                    <button type="submit" class="submit-btn">Post Internship</button>
+                </form>
+            </section>
+
+            <!-- Company Postings Tab Content -->
+            <section id="company-postings" class="tab-content" style="display: none;">
+                <div class="recommendations-container">
+                    <div id="company-postings-list" class="recommendations-list">
+                        <!-- Postings injected here -->
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Job Details Modal -->
+    <div id="job-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <div id="modal-header" class="modal-header"></div>
+            <div id="modal-body" class="modal-body"></div>
+            <div class="modal-footer">
+                <button id="modal-apply-btn" class="btn-primary">Apply Now</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,29 @@
+[
+  {
+    "_id": "local_profile_1778304861140",
+    "fullName": "student",
+    "email": "student@test.com",
+    "branch": "Computer Science",
+    "year": "3",
+    "cgpa": 7.5,
+    "skills": [],
+    "domain": "Any domain",
+    "about": "",
+    "createdAt": "2026-05-09T05:34:21.142Z"
+  },
+  {
+    "_id": "local_profile_1778758929463",
+    "fullName": "Fran Taro",
+    "email": "student@demo.com",
+    "branch": "cs",
+    "year": "3",
+    "cgpa": 7.5,
+    "skills": [
+      "Java",
+      "C++"
+    ],
+    "domain": "Any domain",
+    "about": "",
+    "createdAt": "2026-05-14T11:42:09.463Z"
+  }
+]

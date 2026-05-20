@@ -1,0 +1,15 @@
+[
+  {
+    "email": "student@test.com",
+    "password": "bb55bf4a87606bc727714d6fe56c5b2690e01103009ad15fc60d668b7b6b172a43031df78bf9c020888387219f7047ef994b3232df33b0bd998a1806485e411f",
+    "role": "student",
+    "createdAt": "2026-05-09T04:40:14.450Z"
+  },
+  {
+    "email": "company@test.com",
+    "password": "aebd5bd2e97c734fc249243e216396c15fcfb6bc41239b74deba8ab1619f055d5c2561f5aa7a4b86be54619c29164f9d6f47955c9dba190e08aa42ca5a17e950",
+    "role": "company",
+    "companyName": "Inn",
+    "createdAt": "2026-05-09T04:57:18.989Z"
+  }
+]
